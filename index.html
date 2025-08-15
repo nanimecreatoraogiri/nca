@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nanime Creator Aogiri</title>
+<style>
+  /* === THEME BASE === */
+  body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #333;
+    line-height: 1.6;
+    transition: background 0.5s, color 0.5s;
+  }
+
+  /* Light Mode */
+  body.light {
+    background-color: #f5f5f5;
+    color: #333;
+  }
+  body.light section {
+    background-color: #fff;
+    color: #333;
+  }
+  body.light li, body.light .event-item {
+    background-color: #f9f9f9;
+  }
+
+  /* Dark Mode */
+  body.dark {
+    background-color: #121212;
+    color: white;
+  }
+  body.dark section {
+    background-color: #1e1e1e;
+    color: white;
+  }
+  body.dark li, body.dark .event-item {
+    background-color: #2a2a2a;
+  }
+
+  /* RGB Mode */
+  body.rgb {
+    background: linear-gradient(270deg, rgb(0, 140, 255), rgb(100, 0, 255), rgb(0, 200, 100), rgb(255, 220, 0));
+    background-size: 600% 600%;
+    animation: gradientMove 15s ease infinite;
+    color: white;
+  }
+  @keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  body.rgb section {
+    background-color: rgba(255, 255, 255, 0.85);
+    color: #333;
+  }
+  body.rgb li, body.rgb .event-item {
+    background-color: rgba(255, 255, 255, 0.8);
+  }
+
+  /* HEADER */
+  header {
+    background-color: rgba(0, 140, 255, 0.9);
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+  }
+  .logo-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .logo {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid #ccc;
+  }
+  h1 {
+    font-size: 20px;
+    margin: 0;
+    color: white;
+    text-shadow: 0 0 5px rgba(0, 140, 255, 0.8), 0 0 10px rgba(100, 0, 255, 0.8),
+                 0 0 20px rgba(0, 200, 100, 0.8), 0 0 40px rgba(255, 220, 0, 0.6);
+    animation: neonPulse 2s infinite alternate;
+  }
+  @keyframes neonPulse {
+    0% { text-shadow: 0 0 5px rgba(0, 140, 255, 0.8), 0 0 10px rgba(100, 0, 255, 0.8),
+                      0 0 20px rgba(0, 200, 100, 0.8), 0 0 40px rgba(255, 220, 0, 0.6);}
+    100% { text-shadow: 0 0 10px rgba(0, 200, 255, 1), 0 0 20px rgba(150, 0, 255, 1),
+                       0 0 40px rgba(0, 255, 150, 1), 0 0 60px rgba(255, 255, 100, 1);}
+  }
+
+  /* BUTTON */
+  button {
+    border: none;
+    padding: 8px 14px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 500;
+    color: #fff;
+    background: linear-gradient(270deg, rgb(0, 140, 255), rgb(100, 0, 255), rgb(0, 200, 100), rgb(255, 220, 0));
+    background-size: 400% 400%;
+    animation: gradientMove 6s ease infinite;
+    transition: transform 0.2s;
+  }
+  button:hover {
+    transform: scale(1.05);
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 20px;
+    margin: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    transition: background-color 0.5s, color 0.5s;
+  }
+  h2 {
+    margin-top: 0;
+    font-size: 18px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 5px;
+  }
+  ul, ol {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  li, .event-item {
+    padding: 10px;
+    border-radius: 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+    font-size: 14px;
+    transition: background-color 0.5s;
+  }
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 10px;
+  }
+  .gallery img {
+    width: 100%;
+    border-radius: 8px;
+    transition: transform 0.3s;
+  }
+  .gallery img:hover {
+    transform: scale(1.03);
+  }
+
+  /* LINK */
+  a {
+    display: block;
+    padding: 10px;
+    border-radius: 5px;
+    text-decoration: none;
+    color: #fff;
+    margin-bottom: 5px;
+    background: linear-gradient(270deg, rgb(0, 140, 255), rgb(100, 0, 255), rgb(0, 200, 100), rgb(255, 220, 0));
+    background-size: 400% 400%;
+    animation: gradientMove 8s ease infinite;
+    transition: transform 0.2s;
+  }
+  a:hover {
+    transform: translateX(5px);
+  }
+
+  .input-group {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  input {
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    flex: 1;
+  }
+  .delete-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+  }
+
+  /* MENU */
+  .hamburger {
+    font-size: 26px;
+    color: white;
+    cursor: pointer;
+    display: block;
+  }
+  .side-menu {
+    position: fixed;
+    top: 0;
+    right: -250px;
+    width: 250px;
+    height: 100%;
+    background: linear-gradient(270deg, rgb(0, 140, 255), rgb(100, 0, 255), rgb(0, 200, 100), rgb(255, 220, 0));
+    background-size: 400% 400%;
+    animation: gradientMove 12s ease infinite;
+    display: flex;
+    flex-direction: column;
+    padding-top: 60px;
+    transition: right 0.3s ease;
+    z-index: 1000;
+  }
+  .side-menu a {
+    padding: 15px 20px;
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .side-menu a:hover {
+    background: rgba(255, 255, 255, 0.1);
+  }
+  .side-menu.active {
+    right: 0;
+  }
+  .back-btn {
+    padding: 15px 20px;
+    color: white;
+    cursor: pointer;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+  }
+</style>
+</head>
+<body class="light">
+
+<header>
+  <div class="logo-container">
+    <img src="2.jpg" alt="Logo" class="logo">
+    <h1>Nanime Creator Aogiri</h1>
+  </div>
+  <div>
+    <button id="theme-toggle">🔄</button>
+    <div class="hamburger" id="hamburger">&#9776;</div>
+  </div>
+</header>
+
+<div class="side-menu" id="side-menu">
+  <div class="back-btn" id="close-menu">⬅ Kembali</div>
+  <a href="#announcement-section">📢 Pengumuman</a>
+  <a href="#tentang-section">ℹ Tentang</a>
+  <a href="#galeri-section">🖼 Galeri</a>
+  <a href="#event-section">📅 Event</a>
+  <a href="#top-member-section">🏆 Top Member</a>
+  <a href="#kontak-section">📱 Kontak & Sosial</a>
+</div>
+
+<section id="announcement-section">
+  <h2>📢 Pengumuman</h2>
+  <ul id="announcement-list"></ul>
+  <div class="input-group">
+    <input id="announcement-input" type="text" placeholder="Tulis pengumuman baru">
+    <button id="add-announcement">Tambah</button>
+  </div>
+</section>
+
+<section id="tentang-section">
+  <h2>Tentang NCA</h2>
+  <p>NCA adalah marga yang sangat terkenal di TikTok...</p>
+  <img src="10.jpg" alt="Tentang Kami" style="width:100%; border-radius:8px; margin-top:10px;">
+</section>
+
+<section id="galeri-section">
+  <h2>Galeri</h2>
+  <div class="gallery">
+    <img src="1.jpg">
+    <img src="3.jpg">
+    <img src="4.jpg">
+    <img src="5.jpg">
+    <img src="6.jpg">
+    <img src="7.jpg">
+  </div>
+</section>
+
+<section id="event-section">
+  <h2>Event</h2>
+  <div id="event-list"></div>
+  <div class="input-group">
+    <input id="event-input" type="text" placeholder="Tulis event baru">
+    <button id="add-event">Tambah Event</button>
+  </div>
+</section>
+
+<section id="top-member-section">
+  <h2>🏆 Top Member</h2>
+  <ol id="top-member-list"></ol>
+  <div class="input-group">
+    <input id="member-name" type="text" placeholder="Nama Member">
+    <button id="add-member">Tambah Member</button>
+  </div>
+</section>
+
+<section id="kontak-section">
+  <h2>Kontak & Sosial</h2>
+  <a href="#">WhatsApp - Chat Admin Kayeye</a>
+  <a href="#">Link marga NCA</a>
+  <a href="#">TikTok OFC NCA</a>
+</section>
+
+<script>
+  // === ANNOUNCEMENT ===
+  const announcementList = document.getElementById('announcement-list');
+  const announcementInput = document.getElementById('announcement-input');
+  const addAnnouncementBtn = document.getElementById('add-announcement');
+  let announcements = [{ text: 'Hai Selamat Datang di Website NCA', date: new Date('2025-08-15') }];
+  function renderAnnouncements() {
+    announcements.sort((a, b) => b.date - a.date);
+    announcementList.innerHTML = '';
+    announcements.forEach((item, index) => {
+      const li = document.createElement('li');
+      li.innerHTML = `<span>${item.text} <small>(${item.date.toLocaleDateString()})</small></span>`;
+      const delBtn = document.createElement('button');
+      delBtn.textContent = '❌';
+      delBtn.className = 'delete-btn';
+      delBtn.onclick = () => { announcements.splice(index, 1); renderAnnouncements(); };
+      li.appendChild(delBtn);
+      announcementList.appendChild(li);
+    });
+  }
+  addAnnouncementBtn.addEventListener('click', () => {
+    const text = announcementInput.value.trim();
+    if (text) { announcements.push({ text, date: new Date() }); announcementInput.value = ''; renderAnnouncements(); }
+  });
+  renderAnnouncements();
+
+  // === EVENT ===
+  const eventList = document.getElementById('event-list');
+  const eventInput = document.getElementById('event-input');
+  const addEventBtn = document.getElementById('add-event');
+  let events = ['TagWall Spesial 17 Agustus'];
+  function renderEvents() {
+    eventList.innerHTML = '';
+    events.forEach((text, index) => {
+      const div = document.createElement('div');
+      div.className = 'event-item';
+      div.textContent = text;
+      const delBtn = document.createElement('button');
+      delBtn.textContent = '❌';
+      delBtn.className = 'delete-btn';
+      delBtn.onclick = () => { events.splice(index, 1); renderEvents(); };
+      div.appendChild(delBtn);
+      eventList.appendChild(div);
+    });
+  }
+  addEventBtn.addEventListener('click', () => {
+    const text = eventInput.value.trim();
+    if (text) { events.push(text); eventInput.value = ''; renderEvents(); }
+  });
+  renderEvents();
+
+  // === TOP MEMBER ===
+  const topMemberList = document.getElementById('top-member-list');
+  const memberNameInput = document.getElementById('member-name');
+  const addMemberBtn = document.getElementById('add-member');
+  let members = ['Saiya Lay', 'Vrevire max', 'Dinjy Voldigoad'];
+  function renderMembers() {
+    topMemberList.innerHTML = '';
+    members.forEach((name, index) => {
+      const li = document.createElement('li');
+      li.innerHTML = `<span>${name}</span>`;
+      const delBtn = document.createElement('button');
+      delBtn.textContent = '❌';
+      delBtn.className = 'delete-btn';
+      delBtn.onclick = () => { members.splice(index, 1); renderMembers(); };
+      li.appendChild(delBtn);
+      topMemberList.appendChild(li);
+    });
+  }
+  addMemberBtn.addEventListener('click', () => {
+    const name = memberNameInput.value.trim();
+    if (name) { members.push(name); memberNameInput.value = ''; renderMembers(); }
+  });
+  renderMembers();
+
+  // === MENU TOGGLE ===
+  const hamburger = document.getElementById('hamburger');
+  const sideMenu = document.getElementById('side-menu');
+  const closeMenu = document.getElementById('close-menu');
+  hamburger.addEventListener('click', () => { sideMenu.classList.add('active'); });
+  closeMenu.addEventListener('click', () => { sideMenu.classList.remove('active'); });
+  document.querySelectorAll('.side-menu a').forEach(link => {
+    link.addEventListener('click', () => { sideMenu.classList.remove('active'); });
+  });
+
+  // === THEME TOGGLE (3 mode) ===
+  const themeToggle = document.getElementById('theme-toggle');
+  const themes = ['light', 'dark', 'rgb'];
+  let currentThemeIndex = 0;
+  themeToggle.addEventListener('click', () => {
+    document.body.classList.remove(themes[currentThemeIndex]);
+    currentThemeIndex = (currentThemeIndex + 1) % themes.length;
+    document.body.classList.add(themes[currentThemeIndex]);
+  });
+</script>
+
+</body>
+</html>
